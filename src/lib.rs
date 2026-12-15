@@ -20,6 +20,7 @@ pub(crate) fn is_default<T: Default + PartialEq>(v: &T) -> bool {
 }
 
 mod app;
+mod audio;
 mod banner;
 mod content;
 mod data;
@@ -34,8 +35,10 @@ mod segment;
 mod site;
 mod source;
 mod user;
+mod video;
 
 pub use app::App;
+pub use audio::Audio;
 pub use banner::Banner;
 pub use content::Content;
 pub use data::Data;
@@ -50,3 +53,4 @@ pub use segment::Segment;
 pub use site::Site;
 pub use source::Source;
 pub use user::User;
+pub use video::Video;
