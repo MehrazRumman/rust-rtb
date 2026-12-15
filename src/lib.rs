@@ -20,10 +20,12 @@ pub(crate) fn is_default<T: Default + PartialEq>(v: &T) -> bool {
 }
 
 mod app;
+mod banner;
 mod content;
 mod data;
 mod device;
 mod error;
+mod format;
 mod geo;
 mod producer;
 mod publisher;
@@ -34,10 +36,12 @@ mod source;
 mod user;
 
 pub use app::App;
+pub use banner::Banner;
 pub use content::Content;
 pub use data::Data;
 pub use device::Device;
 pub use error::{Error, Result};
+pub use format::Format;
 pub use geo::Geo;
 pub use producer::Producer;
 pub use publisher::Publisher;
