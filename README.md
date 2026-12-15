@@ -1,7 +1,8 @@
 # rust-rtb (OpenRTB 2.5)
 
-[![Crates.io](https://img.shields.io/crates/v/rust-rtb.svg)](https://crates.io/crates/rust-rtb)
-[![Docs.rs](https://docs.rs/rust-rtb/badge.svg)](https://docs.rs/rust-rtb)
+[![Crates.io](https://img.shields.io/crates/v/rust-rtb)](https://crates.io/crates/rust-rtb)
+[![Downloads](https://img.shields.io/crates/d/rust-rtb)](https://crates.io/crates/rust-rtb)
+[![Docs.rs](https://img.shields.io/docsrs/rust-rtb)](https://docs.rs/rust-rtb)
 [![CI](https://github.com/MehrazRumman/rust-rtb/actions/workflows/ci.yml/badge.svg)](https://github.com/MehrazRumman/rust-rtb/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
