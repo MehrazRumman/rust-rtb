@@ -19,20 +19,28 @@ pub(crate) fn is_default<T: Default + PartialEq>(v: &T) -> bool {
     *v == T::default()
 }
 
+mod content;
 mod data;
+mod device;
 mod error;
 mod geo;
 mod producer;
 mod publisher;
 mod regs;
 mod segment;
+mod site;
 mod source;
+mod user;
 
+pub use content::Content;
 pub use data::Data;
+pub use device::Device;
 pub use error::{Error, Result};
 pub use geo::Geo;
 pub use producer::Producer;
 pub use publisher::Publisher;
 pub use regs::Regs;
 pub use segment::Segment;
+pub use site::Site;
 pub use source::Source;
+pub use user::User;
