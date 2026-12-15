@@ -19,6 +19,7 @@ pub(crate) fn is_default<T: Default + PartialEq>(v: &T) -> bool {
     *v == T::default()
 }
 
+mod app;
 mod content;
 mod data;
 mod device;
@@ -32,6 +33,7 @@ mod site;
 mod source;
 mod user;
 
+pub use app::App;
 pub use content::Content;
 pub use data::Data;
 pub use device::Device;
