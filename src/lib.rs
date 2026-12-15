@@ -18,3 +18,7 @@
 pub(crate) fn is_default<T: Default + PartialEq>(v: &T) -> bool {
     *v == T::default()
 }
+
+mod error;
+
+pub use error::{Error, Result};
