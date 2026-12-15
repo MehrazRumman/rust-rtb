@@ -1,0 +1,20 @@
+[package]
+name = "rust-rtb"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "OpenRTB 2.5 (Real-Time Bidding) types with serde support and spec validation"
+license = "MIT"
+repository = "https://github.com/MehrazRumman/rust-rtb"
+documentation = "https://docs.rs/rust-rtb"
+readme = "README.md"
+keywords = ["openrtb", "rtb", "adtech", "advertising", "bidding"]
+categories = ["encoding", "data-structures"]
+exclude = [".github/"]
+
+[lib]
+name = "rust_rtb"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
