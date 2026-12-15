@@ -153,3 +153,8 @@ pub use site::Site;
 pub use source::Source;
 pub use user::User;
 pub use video::Video;
+
+// Compile and run the README's examples as doc tests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
