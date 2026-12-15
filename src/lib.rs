@@ -6,6 +6,87 @@
 //! constrained values expose a `validate` method that checks them against the
 //! spec.
 //!
+//! # Building a bid request
+//!
+//! Every struct implements [`Default`], so set the fields you need and fill
+//! the rest with `..Default::default()`. Unset fields are left out of the
+//! JSON.
+//!
+//! ```
+//! use rust_rtb::{Banner, BidRequest, Device, Imp, Site};
+//!
+//! let req = BidRequest {
+//!     id: "bid-req-1".into(),
+//!     imp: vec![Imp {
+//!         id: "imp-1".into(),
+//!         banner: Some(Banner { w: 300, h: 250, ..Default::default() }),
+//!         bid_floor: 0.5,
+//!         bid_floor_cur: "USD".into(),
+//!         ..Default::default()
+//!     }],
+//!     site: Some(Site {
+//!         id: "site-1".into(),
+//!         domain: "example.com".into(),
+//!         page: "https://example.com/article".into(),
+//!         ..Default::default()
+//!     }),
+//!     device: Some(Device {
+//!         ua: "Mozilla/5.0".into(),
+//!         ip: "192.0.2.1".into(),
+//!         ..Default::default()
+//!     }),
+//!     t_max: 120,
+//!     cur: vec!["USD".into()],
+//!     ..Default::default()
+//! };
+//!
+//! req.validate()?;
+//! let body = serde_json::to_string(&req)?;
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
+//! # Handling validation errors
+//!
+//! [`Error`] has one variant per rule. Failures in nested objects are wrapped
+//! with context, so the message reads like
+//! `invalid impression: impression must have at least one of: banner, video, audio, or native`.
+//! [`Error::root_cause`] returns the rule that failed at any depth.
+//!
+//! ```
+//! use rust_rtb::{BidRequest, Error, Imp, Site};
+//!
+//! let req = BidRequest {
+//!     id: "req-1".into(),
+//!     imp: vec![Imp { id: "imp-1".into(), ..Default::default() }],
+//!     site: Some(Site::default()),
+//!     ..Default::default()
+//! };
+//!
+//! match req.validate() {
+//!     Err(e) if matches!(e.root_cause(), Error::MissingId | Error::MissingImp) => {
+//!         // reject as malformed
+//!     }
+//!     Err(e) if e.root_cause() == &Error::NoMediaPresent => {
+//!         // impression offers no banner, video, audio or native object
+//!     }
+//!     Err(e) => eprintln!("invalid bid request: {e}"),
+//!     Ok(()) => {}
+//! }
+//! ```
+//!
+//! # Extensions
+//!
+//! Every object has an `ext: Option<serde_json::Value>` field for
+//! exchange-specific extensions. GDPR consent signalling as defined by the
+//! IAB's OpenRTB 2.5 GDPR addendum is carried in [`Regs::ext`] and
+//! [`User::ext`].
+//!
+//! # Zero values
+//!
+//! As in the specification's wire format, an integer, float, string or list
+//! field equal to its zero value is treated as unset and omitted from JSON.
+//! Required fields (`id`, `imp`, `mimes`, `price`, ...) are always written.
+//!
 //! See <https://iabtechlab.com/standards/openrtb/> for the specification.
 
 #![forbid(unsafe_code)]
