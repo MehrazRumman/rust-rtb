@@ -257,8 +257,14 @@ fn bid_request_json_keys() {
 
     // Ratio-only formats must not emit zero w/h.
     let ratio = v.pointer("/imp/0/banner/format/1").unwrap();
-    assert!(ratio.get("w").is_none(), "ratio format should omit w: {ratio}");
-    assert!(ratio.get("h").is_none(), "ratio format should omit h: {ratio}");
+    assert!(
+        ratio.get("w").is_none(),
+        "ratio format should omit w: {ratio}"
+    );
+    assert!(
+        ratio.get("h").is_none(),
+        "ratio format should omit h: {ratio}"
+    );
 
     // Unset optionals and ext are omitted entirely.
     assert!(v.get("ext").is_none());
@@ -311,7 +317,11 @@ fn bid_response_round_trip() {
     assert_eq!(input, output);
 
     let v: Value = serde_json::from_str(&body).unwrap();
-    for path in ["/seatbid/0/bid/0/impid", "/seatbid/0/bid/0/adomain", "/bidid"] {
+    for path in [
+        "/seatbid/0/bid/0/impid",
+        "/seatbid/0/bid/0/adomain",
+        "/bidid",
+    ] {
         assert!(v.pointer(path).is_some(), "expected key {path} in JSON");
     }
 }

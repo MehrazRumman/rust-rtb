@@ -32,7 +32,10 @@ pub struct Imp {
     #[serde(rename = "displaymanager", skip_serializing_if = "crate::is_default")]
     pub display_manager: String,
     /// Version of the display manager.
-    #[serde(rename = "displaymanagerver", skip_serializing_if = "crate::is_default")]
+    #[serde(
+        rename = "displaymanagerver",
+        skip_serializing_if = "crate::is_default"
+    )]
     pub display_manager_ver: String,
     /// 1 = the ad is interstitial or full screen, 0 = not interstitial.
     #[serde(skip_serializing_if = "crate::is_default")]
@@ -103,7 +106,9 @@ impl Imp {
         }
 
         if let Some(banner) = &self.banner {
-            banner.validate().map_err(Error::wrap(Error::InvalidBanner))?;
+            banner
+                .validate()
+                .map_err(Error::wrap(Error::InvalidBanner))?;
         }
         if let Some(video) = &self.video {
             video.validate().map_err(Error::wrap(Error::InvalidVideo))?;
@@ -112,10 +117,14 @@ impl Imp {
             audio.validate().map_err(Error::wrap(Error::InvalidAudio))?;
         }
         if let Some(native) = &self.native {
-            native.validate().map_err(Error::wrap(Error::InvalidNative))?;
+            native
+                .validate()
+                .map_err(Error::wrap(Error::InvalidNative))?;
         }
         for metric in &self.metric {
-            metric.validate().map_err(Error::wrap(Error::InvalidMetric))?;
+            metric
+                .validate()
+                .map_err(Error::wrap(Error::InvalidMetric))?;
         }
         if let Some(pmp) = &self.pmp {
             for deal in &pmp.deals {

@@ -68,7 +68,10 @@ pub struct Content {
     #[serde(rename = "livestream", skip_serializing_if = "crate::is_default")]
     pub live_stream: i64,
     /// Source relationship (0 = indirect, 1 = direct).
-    #[serde(rename = "sourcerelationship", skip_serializing_if = "crate::is_default")]
+    #[serde(
+        rename = "sourcerelationship",
+        skip_serializing_if = "crate::is_default"
+    )]
     pub source_relationship: i64,
     /// Length of content in seconds.
     #[serde(rename = "len", skip_serializing_if = "crate::is_default")]

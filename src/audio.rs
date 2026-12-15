@@ -89,10 +89,7 @@ mod tests {
             ..Default::default()
         };
         assert_eq!(valid.validate(), Ok(()));
-        assert_eq!(
-            Audio::default().validate(),
-            Err(Error::MissingMimesAudio)
-        );
+        assert_eq!(Audio::default().validate(), Err(Error::MissingMimesAudio));
     }
 
     #[test]

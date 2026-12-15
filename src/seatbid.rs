@@ -66,6 +66,9 @@ mod tests {
         .validate()
         .unwrap_err();
         assert_eq!(err, Error::InvalidBid(Box::new(Error::InvalidPrice)));
-        assert_eq!(err.to_string(), "invalid bid: bid price must be greater than 0");
+        assert_eq!(
+            err.to_string(),
+            "invalid bid: bid price must be greater than 0"
+        );
     }
 }

@@ -205,7 +205,8 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        self.inner().map(|e| e as &(dyn std::error::Error + 'static))
+        self.inner()
+            .map(|e| e as &(dyn std::error::Error + 'static))
     }
 }
 

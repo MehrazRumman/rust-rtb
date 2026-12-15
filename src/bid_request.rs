@@ -276,7 +276,10 @@ mod tests {
         }
         .validate()
         .unwrap_err();
-        assert_eq!(err.to_string(), "invalid app: app paid field must be 0 or 1");
+        assert_eq!(
+            err.to_string(),
+            "invalid app: app paid field must be 0 or 1"
+        );
     }
 
     #[test]
