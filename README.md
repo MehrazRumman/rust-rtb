@@ -21,6 +21,12 @@ It is the Rust counterpart of [gortb](https://github.com/MehrazRumman/gortb) and
 
 ## Installation
 
+```bash
+cargo add rust-rtb serde_json
+```
+
+or add it to `Cargo.toml` by hand:
+
 ```toml
 [dependencies]
 rust-rtb = "0.1"
